@@ -1,0 +1,17 @@
+# Your submission contract. The grading tools read only this file.
+# It points at the example submission; change it to point at your own code.
+
+[strategy]
+path = "example_submission/strategy.py"     # file containing your Strategy subclass
+class = "ExampleStrategy"                   # the class name
+model_dir = "example_submission/model"      # everything the strategy loads (gate G3: <= 100 MB)
+
+[strategy.params]                           # passed to your strategy as self.params
+hold_ms = 5000
+size = 1
+
+[pipeline]
+# {data} {start} {end} {out} / {model_dir} are filled in by the tools. Run from the kit root.
+features_cmd = "python example_submission/features.py --data {data} --start {start} --end {end} --out {out}"
+train_cmd = "python example_submission/train.py --data {data} --start {start} --end {end} --model-dir {model_dir}"
+label_horizon_ms = 5000                     # the longest look-ahead of any label_ column

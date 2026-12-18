@@ -1,0 +1,26 @@
+# Course integrity check. Runs only when a push touches the AI policy files or the harness,
+# and on checkpoint tags, so it costs almost no Actions minutes. A red cross on a commit means a
+# policy file or harness file differs from the kit. The full history is audited at grading anyway.
+name: course-policy
+on:
+  push:
+    paths:
+      - "CLAUDE.md"
+      - "AGENTS.md"
+      - "GEMINI.md"
+      - ".github/copilot-instructions.md"
+      - ".cursor/rules/**"
+      - ".github/workflows/course-policy.yml"
+      - "ai_logs/policy_events.jsonl"
+      - "tidewell/**"
+      - "config/**"
+    # GitHub does not evaluate path filters for tag pushes, so checkpoint tags always run it.
+  workflow_dispatch:
+jobs:
+  policy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - uses: actions/checkout@v4
+      - name: AI policy files present and unchanged
+        run: python3 tidewell/policy.py --check

@@ -1,0 +1,8 @@
+.venv
+data
+results
+**/__pycache__
+.pytest_cache
+*.pdf
+ai_logs
+.git

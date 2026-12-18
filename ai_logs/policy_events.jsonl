@@ -1,1 +1,3 @@
 {"utc": "2026-12-18T15:18:32Z", "file": "CLAUDE.md", "found": "modified", "found_sha256": "80cf60989838a0f30a9ba3b8a2b83a81bba68feb2ed130277d01dfe351c27ea9", "by": "on-change check (evening)", "policy_version": "2026-12-18"}
+{"utc": "2026-12-18T15:19:22Z", "file": "AGENTS.md", "found": "missing", "found_sha256": null, "by": "on-change check (evening)", "policy_version": "2026-12-18"}
+{"utc": "2026-12-18T15:19:22Z", "file": "tidewell/schedule.py", "found": "missing", "found_sha256": null, "by": "on-change check (evening)", "policy_version": "2026-12-18"}
